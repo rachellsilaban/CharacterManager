@@ -68,7 +68,7 @@ Kedua hal tersebut merupakan kompromi sementara agar proses input dapat berjalan
 Analisis lengkap mengenai prinsip pemilihan komponen input, validasi format dan makna, validasi dua lapis pada View dan Model, pesan error, serta casting dapat dibaca melalui Google Docs berikut:
 
 **Link Dokumen Analisis:**
-[TP14 — Input & Validation](https://1drv.ms/w/c/8cf06abcf94f4402/IQBQv2ZtPsJNS7n0I8FbtAU3AZE-RGyGXWCjhg0ceRSg1Zw?e=TQNTck)
+[TP14 — Input & Validation](https://docs.google.com/document/d/1J1dEGiYN9pYSTZwTPCA_9g7jZ7nl-C3t/edit?usp=sharing&ouid=103774947384616828774&rtpof=true&sd=true)
 
 ## Identitas Mahasiswa
 
