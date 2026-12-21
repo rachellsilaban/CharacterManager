@@ -1,43 +1,86 @@
-## TP8 — MainWindow, Data Dinamis & Analisis MVC
+# TP8 — MainWindow, Data Dinamis & Analisis MVC
 
-### 1. Screenshot Output
+## 1. Deskripsi Tugas
 
-#### Sebelum Perubahan Data
+Pada TP8, aplikasi Character Manager dikembangkan dengan menambahkan antarmuka grafis menggunakan Java Swing melalui class `MainWindow`. Aplikasi menampilkan daftar karakter beserta informasi atributnya secara dinamis, serta menyajikan statistik berupa rata-rata level seluruh karakter.
 
-Menampilkan tiga karakter awal, yaitu Arjuna, Merlin, dan Athena, beserta statistik rata-rata level.
+Pengembangan ini menerapkan konsep pemisahan tanggung jawab antara pengelolaan data dan tampilan antarmuka berdasarkan prinsip Model-View-Controller (MVC).
 
-![Output sebelum perubahan](screenshots/tp08-sebelum.png)
+## 2. Screenshot Hasil Implementasi
 
-#### Sesudah Perubahan Data
+### A. Sebelum Perubahan Data
 
-Menampilkan lima karakter setelah penambahan Leonidas dan Freya. Statistik rata-rata level ikut berubah menjadi 5.2.
+Tampilan awal aplikasi memperlihatkan tiga karakter, yaitu Arjuna, Merlin, dan Athena. Informasi yang ditampilkan mencakup nama, tipe, level, HP, dan attack power masing-masing karakter.
 
-![Output sesudah perubahan](screenshots/tp08-sesudah.png)
+![Tampilan MainWindow sebelum perubahan](screenshots/tp08-sebelum.png)
 
-### 2. Aliran Data dan Penerapan MVC
+### B. Sesudah Perubahan Data
 
-Pada aplikasi Character Manager, `Main.java` berperan sebagai bagian yang mengatur jalannya program. Pertama, Main membuat objek `CharacterManager` dan menambahkan data karakter ke dalamnya. Selanjutnya, `CharacterManager` sebagai bagian dari Model bertanggung jawab mengelola data karakter, menyediakan daftar karakter melalui method `getAllCharacters()`, serta menghitung rata-rata level menggunakan method `getAverageLevel()`.
+Setelah menambahkan Leonidas dan Freya, aplikasi menampilkan lima karakter secara dinamis. Informasi setiap karakter ditampilkan berdasarkan data yang diterima oleh `MainWindow`. Statistik rata-rata level juga diperbarui menjadi **5.2**.
 
-Setelah data dan statistik diperoleh, Main mengirimkannya ke `MainWindow` sebagai View. `MainWindow` bertugas menampilkan daftar karakter secara dinamis menggunakan perulangan `for-each` dan menampilkan nilai rata-rata level melalui JLabel. Dengan pemisahan tersebut, pengelolaan data berada di Model, sedangkan tampilan antarmuka berada di View. Selain itu, `SwingUtilities.invokeLater()` digunakan agar pembuatan dan pengoperasian GUI dijalankan melalui Event Dispatch Thread (EDT).
+![Tampilan MainWindow setelah perubahan](screenshots/tp08-sesudah.png)
 
-### 3. Karakter Tambahan
+Kedua screenshot menunjukkan perubahan jumlah karakter dan statistik setelah penambahan data dilakukan.
 
-Pada TP8, dua karakter baru ditambahkan sehingga jumlah keseluruhan karakter menjadi lima.
+## 3. Aliran Data dan Penerapan MVC
 
-| Karakter |  Tipe  | Level |                                  Alasan Pemilihan                                                |
-| -------- | ------ | ----- | -------------------------------------------------------------------------------------------------|
-| Leonidas | MAGE   |   8   | Memberikan variasi level yang lebih tinggi sehingga dapat menunjukkan perubahan nilai rata-rata. |
-| Freya    | ARCHER |   6   | Menambah variasi tipe karakter dan memberikan nilai level yang berbeda dari karakter lainnya.    |
+Implementasi aplikasi Character Manager pada TP8 menerapkan pemisahan tanggung jawab antara pengelolaan data dan tampilan antarmuka.
 
-Karakter Arjuna, Merlin, dan Athena tetap dipertahankan sebagai data awal. Penambahan Leonidas dan Freya dilakukan untuk menguji kemampuan aplikasi dalam menampilkan data secara dinamis serta menghitung ulang statistik berdasarkan jumlah dan level karakter yang tersedia.
+Aliran data aplikasi berlangsung sebagai berikut:
 
-**Perhitungan rata-rata level:**
+1. **Main.java — Pengatur Program**
 
-(5 + 3 + 4 + 8 + 6) / 5 = 5.2
+   Main membuat objek `CharacterManager`, kemudian menambahkan lima karakter ke dalam pengelola data. Main selanjutnya mengambil daftar karakter melalui method `getAllCharacters()` dan menghitung rata-rata level menggunakan method `getAverageLevel()`.
 
-Dengan demikian, aplikasi menampilkan statistik **Rata-rata Level: 5.2**.
+2. **CharacterManager — Model**
 
-### 4. Struktur Folder Project
+   `CharacterManager` bertanggung jawab mengelola kumpulan objek karakter, menyediakan daftar karakter, serta menghitung statistik yang dibutuhkan aplikasi.
+
+3. **Main.java — Penghubung Model dan View**
+
+   Setelah memperoleh daftar karakter dan nilai rata-rata level, Main meneruskan kedua data tersebut ke `MainWindow` melalui constructor.
+
+4. **MainWindow.java — View**
+
+   `MainWindow` menerima data melalui constructor, kemudian menampilkannya menggunakan komponen `JLabel`. Perulangan `for-each` digunakan agar seluruh karakter dapat ditampilkan secara otomatis sesuai jumlah data yang diterima.
+
+Pemisahan tersebut menunjukkan bahwa pengelolaan data dilakukan oleh Model, sedangkan penyajian informasi dilakukan oleh View. Main bertindak sebagai pengatur alur program sekaligus penghubung antara kedua bagian tersebut.
+
+Selain itu, `SwingUtilities.invokeLater()` digunakan untuk menjalankan pembuatan dan pengoperasian GUI pada Event Dispatch Thread (EDT), sesuai mekanisme pengelolaan antarmuka pada Java Swing.
+
+## 4. Data Karakter dan Alasan Pemilihan
+
+Pada TP8, aplikasi menggunakan lima karakter yang terdiri dari tiga karakter awal dan dua karakter tambahan. Setiap karakter memiliki tipe dan level yang berbeda untuk memperlihatkan variasi data yang dapat dikelola dan ditampilkan oleh aplikasi.
+
+| No. | Nama | Tipe | Level | Alasan Pemilihan |
+|---:|---|---|---:|---|
+| 1 | Arjuna | WARRIOR | 5 | Karakter awal yang digunakan sebagai representasi tipe petarung dengan level menengah. |
+| 2 | Merlin | MAGE | 3 | Karakter awal bertipe penyihir dengan level lebih rendah sebagai variasi data. |
+| 3 | Athena | ARCHER | 4 | Karakter awal bertipe pemanah untuk melengkapi variasi tipe karakter. |
+| 4 | Leonidas | MAGE | 8 | Karakter tambahan dengan level tinggi untuk menguji perubahan statistik rata-rata level. |
+| 5 | Freya | ARCHER | 6 | Karakter tambahan untuk menambah variasi data dan menguji tampilan dinamis. |
+
+Penambahan Leonidas dan Freya dilakukan untuk menguji kemampuan aplikasi dalam menampilkan data secara dinamis ketika jumlah karakter bertambah. Ketiga karakter awal tetap dipertahankan sehingga seluruh data dapat ditampilkan dalam satu jendela aplikasi.
+
+### Perhitungan Rata-Rata Level
+
+Rata-rata level dihitung dengan menjumlahkan seluruh level karakter, kemudian membaginya dengan jumlah karakter.
+
+\[
+\text{Rata-rata Level} = \frac{5+3+4+8+6}{5}
+\]
+
+\[
+= \frac{26}{5} = 5.2
+\]
+
+Dengan demikian, hasil statistik yang ditampilkan oleh aplikasi adalah:
+
+**Rata-rata Level: 5.2**
+
+## 5. Struktur Folder Project
+
+Berikut struktur folder project Character Manager setelah pengembangan TP8:
 
 ```text
 CharacterManager-Java/
@@ -60,9 +103,18 @@ CharacterManager-Java/
 └── README.md
 ```
 
-### 5. Identitas Mahasiswa
+## 6. Dokumen Analisis (Bagian D)
 
-- **Nama Lengkap:** Rachel Clarita Oktaviana Br Silaban
+Dokumen analisis GUI dan penerapan MVC dibuat sebagai pelengkap implementasi TP8. Dokumen tersebut membahas konsep desain antarmuka, aliran data, serta pemisahan tanggung jawab antara Model dan View.
+
+**Link Google Docs:** [Buka Dokumen Analisis TP8](https://docs.google.com/document/d/1iKgjU_pkWzkKG-GSDjak6HxObikwylRd/edit?usp=sharing&ouid=103774947384616828774&rtpof=true&sd=true)
+
+## 7. Identitas Mahasiswa
+
+- **Nama:** Rachel Clarita Oktaviana Br Silaban
 - **NIM:** 253303621203
 - **Kelas:** Sistem Informasi 3 Pagi A
-- **Dokumen Analisis GUI dan MVC:** [Buka Dokumen Analisis](https://1drv.ms/w/c/8cf06abcf94f4402/IQC-q9Mp5yK9Tqinx680e9znAUFLsQiJQNq4irlAKeo1qj4?e=aAcQvi)
+
+---
+
+*Character Manager — TP8 | Java Swing, Dynamic Data & MVC*
