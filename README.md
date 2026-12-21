@@ -69,7 +69,8 @@ Layout yang tidak dipilih adalah `FlowLayout`. Meskipun FlowLayout dapat menyusu
 Dokumen analisis lengkap mengenai Layout Manager dan Model-View-Controller (MVC) dapat dibaca melalui Google Docs berikut:
 
 **Link Dokumen Analisis:**
-[Analisis Layout Manager dan MVC — Character Manager v0.5](https://1drv.ms/w/c/8cf06abcf94f4402/IQDfB94ljsVwTLhj_W_wiMKAAWwX6xQFQughzRvGg4z2CQU?e=0dkfxN)
+
+[Analisis Layout Manager dan MVC — Character Manager v0.5](https://docs.google.com/document/d/1ZqDLR3d75gYS_V52tUEef5Fn9h0R6onh/edit?usp=sharing&ouid=103774947384616828774&rtpof=true&sd=true)
 
 ### 7. Identitas Mahasiswa
 - Nama: Rachel Clarita Oktaviana Br Silaban
