@@ -90,7 +90,7 @@ Dokumen analisis TP10 membahas JavaBeans, properti komponen Swing, pengaturan uk
 
 **Dokumen Analisis TP10 — Google Docs:**
 
-[ Buka Dokumen Analisis TP10 ](https://docs.google.com/document/d/1Z4o7eEJTBU0oPQpBdlMccDZZlCc9VY7T/edit?usp=sharing&ouid=103774947384616828774&rtpof=true&sd=true)
+[Klik di sini untuk membuka Dokumen Analisis TP10](https://docs.google.com/document/d/1Z4o7eEJTBU0oPQpBdlMccDZZlCc9VY7T/edit?usp=sharing&ouid=103774947384616828774&rtpof=true&sd=true)
 
 ### 8. Identitas Mahasiswa
 
