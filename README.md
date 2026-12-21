@@ -66,13 +66,15 @@ Penambahan Leonidas dan Freya dilakukan untuk menguji kemampuan aplikasi dalam m
 
 Rata-rata level dihitung dengan menjumlahkan seluruh level karakter, kemudian membaginya dengan jumlah karakter.
 
-\[
-\text{Rata-rata Level} = \frac{5+3+4+8+6}{5}
-\]
+**Perhitungan:**
 
-\[
-= \frac{26}{5} = 5.2
-\]
+Total level = 5 + 3 + 4 + 8 + 6 = 26
+
+Jumlah karakter = 5
+
+Rata-rata level = Total level / Jumlah karakter
+
+Rata-rata level = 26 / 5 = **5.2**
 
 Dengan demikian, hasil statistik yang ditampilkan oleh aplikasi adalah:
 
