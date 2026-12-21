@@ -1,45 +1,104 @@
 # TP10 — Character Manager Sprint #4
 ## Theming, Properti Komponen & Analisis MVC
 
-### 1. Mini-Challenge
-Pada TP10, aplikasi Character Manager dikembangkan dengan menambahkan fitur penanda karakter berdasarkan level. Karakter yang memiliki level minimal 5 akan menampilkan teks berwarna emas dan menggunakan font tebal (*bold*). Batas level disimpan dalam konstanta `GOLD_LEVEL_THRESHOLD` agar nilai batas dapat diubah dengan mudah tanpa harus mengubah banyak bagian kode.
+### 1. Deskripsi Pengembangan
 
-### 2. Penambahan Karakter
-Aplikasi memiliki tujuh karakter dengan variasi role dan level sebagai berikut:
-| Nama      | Role    | Level |
-| --------- | ------- | ----- |
-| Arjuna    | WARRIOR |   5   |
-| Gatotkaca | WARRIOR |   7   |
-| Merlin    | MAGE    |   3   |
-| Leonidas  | MAGE    |   8   |
-| Morgana   | MAGE    |   1   |
-| Athena    | ARCHER  |   4   |
-| Freya     | ARCHER  |   6   |
-Penambahan karakter dengan role dan level yang berbeda digunakan untuk menguji tampilan kartu berdasarkan role serta fitur Mini-Challenge.
+Pada TP10, aplikasi Character Manager dikembangkan dengan menerapkan konsep theming pada antarmuka Java Swing. Pengembangan ini mencakup pengaturan warna, font, dan border secara terpusat melalui class `AppTheme`, serta penambahan properti pada komponen Swing untuk meningkatkan informasi dan interaksi pada kartu karakter.
 
-### 3. Penggunaan AppTheme
-Seluruh pengaturan warna, font, dan border disimpan dalam class `AppTheme` yang berada di package `view`. Warna disimpan di `AppTheme` agar pengaturan tampilan aplikasi berada pada satu tempat sehingga lebih mudah dikelola dan diubah. Class `Character` hanya bertanggung jawab menyimpan data dan informasi karakter, seperti nama, role, level, HP, dan attack power. Dengan pemisahan ini, Model tidak bergantung pada komponen tampilan sehingga struktur program menjadi lebih rapi dan sesuai dengan konsep MVC.
+Selain itu, aplikasi memiliki fitur penanda karakter berdasarkan level. Karakter dengan level minimal 5 akan menggunakan teks berwarna emas dan font tebal. Batas level tersebut ditentukan melalui konstanta `GOLD_LEVEL_THRESHOLD` agar aturan tampilan lebih mudah dikelola.
 
-### 4. Properti Tambahan
-**a. Tooltip Detail Karakter**
-Properti `setToolTipText()` digunakan untuk menampilkan informasi nama, role, level, HP, dan attack power ketika kursor diarahkan ke kartu karakter.
-Alasan: Fitur ini membantu pengguna mengetahui informasi karakter secara lebih lengkap tanpa memenuhi tampilan utama aplikasi.
-**b. Status Nonaktif Karakter Level 1**
-Properti `setEnabled(false)` digunakan untuk membuat karakter dengan level 1 tampil dalam kondisi nonaktif.
-Alasan: Fitur ini memberikan pembeda visual antara karakter level 1 dengan karakter lainnya dan membantu pengguna mengenali status karakter.
+### 2. Data Karakter
 
-### 5. Screenshot Hasil Aplikasi
-**Sebelum — MainWindow v0.3**
+Aplikasi menggunakan tujuh karakter dengan tipe dan level yang bervariasi untuk menguji tampilan kartu berdasarkan role serta penerapan fitur Mini-Challenge.
+
+| No. | Nama | Role | Level |
+|---:|---|---|---:|
+| 1 | Arjuna | WARRIOR | 5 |
+| 2 | Gatotkaca | WARRIOR | 7 |
+| 3 | Merlin | MAGE | 3 |
+| 4 | Leonidas | MAGE | 8 |
+| 5 | Morgana | MAGE | 1 |
+| 6 | Athena | ARCHER | 4 |
+| 7 | Freya | ARCHER | 6 |
+
+Variasi tipe dan level tersebut digunakan untuk menguji perbedaan warna kartu berdasarkan role, sekaligus membedakan karakter dengan level tinggi dan rendah. Morgana dengan level 1 juga digunakan untuk menguji properti komponen nonaktif.
+
+### 3. Penggunaan AppTheme dan Penerapan MVC
+
+Seluruh pengaturan warna disimpan dalam class `AppTheme` yang berada di package `view`, bukan di dalam class `Character`. Hal ini karena warna merupakan bagian dari kebutuhan tampilan antarmuka, bukan atribut atau karakteristik utama objek karakter. Dengan memusatkan pengaturan warna di `AppTheme`, perubahan tema dapat dilakukan dari satu tempat sehingga lebih konsisten dan mudah dipelihara. Sementara itu, class `Character` tetap berfokus pada pengelolaan data karakter sehingga Model tidak bergantung pada pengaturan tampilan.
+
+Class `AppTheme` juga menyediakan method `colorFor()` untuk menentukan warna kartu berdasarkan tipe karakter. Dengan demikian, `MainWindow` cukup menggunakan pengaturan yang disediakan oleh `AppTheme` tanpa menetapkan warna kartu secara langsung.
+
+Penerapan ini mendukung prinsip MVC, yaitu Model bertanggung jawab terhadap data karakter, sedangkan View bertanggung jawab terhadap penyajian dan pengaturan tampilan aplikasi.
+
+### 4. Properti Tambahan Komponen
+
+Pada TP10, terdapat dua properti tambahan yang diterapkan pada kartu karakter.
+
+**A. Tooltip Detail Karakter (`setToolTipText()`)**
+
+Properti `setToolTipText()` digunakan untuk menampilkan informasi tambahan ketika kursor diarahkan ke kartu karakter. Informasi yang ditampilkan meliputi:
+
+- Nama karakter.
+- Role atau tipe karakter.
+- Level.
+- Hit Points (HP).
+- Attack Power (ATK).
+
+**Alasan pemilihan:**
+
+Tooltip membantu pengguna memperoleh informasi karakter secara lebih lengkap tanpa harus menambahkan terlalu banyak teks pada tampilan utama. Dengan demikian, tampilan kartu tetap ringkas tetapi informasi tambahan tetap dapat diakses.
+
+**B. Status Nonaktif (`setEnabled(false)`)**
+
+Properti `setEnabled(false)` digunakan untuk membuat kartu karakter dengan level 1 berada dalam kondisi nonaktif. Penerapannya menggunakan kondisi:
+
+`lbl.setEnabled(c.getLevel() != 1);`
+
+**Alasan pemilihan:**
+
+Properti ini memberikan pembeda visual terhadap karakter dengan level 1 sehingga pengguna dapat mengenali status karakter tersebut dengan lebih mudah. Pada implementasi TP10, Morgana menjadi karakter yang digunakan untuk menguji kondisi nonaktif.
+
+### 5. Mini-Challenge: Penanda Karakter Berdasarkan Level
+
+Fitur Mini-Challenge memberikan tampilan khusus kepada karakter yang memiliki level minimal 5.
+
+Aturan yang diterapkan:
+
+- Level 5 atau lebih: teks berwarna emas dan menggunakan font tebal.
+- Level di bawah 5: teks menggunakan warna standar dan font biasa.
+
+Batas level disimpan dalam konstanta `GOLD_LEVEL_THRESHOLD` dengan nilai 5. Penggunaan konstanta membuat aturan lebih mudah dipahami dan menghindari penulisan angka batas secara berulang.
+
+### 6. Screenshot Hasil Implementasi
+
+**A. Sebelum Theming — MainWindow v0.3**
+
+Tampilan awal memperlihatkan lima karakter dengan antarmuka sederhana. Pada versi ini, tampilan kartu belum menggunakan penerapan tema dan pewarnaan berdasarkan role seperti pada pengembangan TP10.
+
 ![Screenshot sebelum TP10](screenshots/tp08-sesudah.png)
-**Sesudah — MainWindow v0.4**
+
+**B. Sesudah Theming — MainWindow v0.4**
+
+Setelah pengembangan TP10, aplikasi menampilkan tujuh karakter dengan tampilan kartu yang telah menerapkan warna berdasarkan role. Pengaturan warna, font, dan border menggunakan class `AppTheme`. Fitur tooltip, status nonaktif, serta penanda level tinggi juga diterapkan pada kartu karakter.
+
 ![Screenshot sesudah TP10](screenshots/tp10.png)
 
-### 6. Analisis Properti dan MVC
-Analisis mengenai JavaBeans, properti komponen Swing, pengaturan ukuran komponen, penggunaan logical font, serta pemisahan tanggung jawab Model dan View dapat dilihat melalui Google Docs berikut:
-**Dokumen Analisis:** [Buka Dokumen Analisis](https://1drv.ms/w/c/8cf06abcf94f4402/IQBs3m9chqemTJ9iU-kK-c5CAUR8vI5Whxmwp9jxVAjOixU?e=k5OIdn)
+### 7. Dokumen Analisis (Bagian D)
 
-### 7. Identitas Mahasiswa
-- Nama: Rachel Clarita Oktaviana Br Silaban
-- NIM: 253303621203
-- Kelas: Sistem Informasi 3 Pagi A
-- Tugas: TP10 — Character Manager Sprint #4
+Dokumen analisis TP10 membahas JavaBeans, properti komponen Swing, pengaturan ukuran komponen, penggunaan logical font, serta penerapan pemisahan tanggung jawab antara Model dan View.
+
+**Dokumen Analisis TP10 — Google Docs:**
+
+[ Buka Dokumen Analisis TP10 ](https://docs.google.com/document/d/1Z4o7eEJTBU0oPQpBdlMccDZZlCc9VY7T/edit?usp=sharing&ouid=103774947384616828774&rtpof=true&sd=true)
+
+### 8. Identitas Mahasiswa
+
+- **Nama:** Rachel Clarita Oktaviana Br Silaban
+- **NIM:** 253303621203
+- **Kelas:** Sistem Informasi 3 Pagi A
+- **Tugas:** TP10 — Character Manager Sprint #4
+
+---
+
+*Character Manager — TP10 | Theming, Component Properties & MVC*
